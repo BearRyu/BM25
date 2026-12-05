@@ -1,0 +1,73 @@
+{
+  "bm25": {
+    "b": 0.75,
+    "k1": 1.2,
+    "repeated_query_terms_counted": true,
+    "tie_break": "ascending string document ID",
+    "tokenizer": "NFKC, casefold, Unicode alphanumeric tokens; no stemming or stopword filter",
+    "top_k": 20
+  },
+  "candidate_rows": 93,
+  "candidates_per_query": 20,
+  "coverage_denominator": "All positive qrels in the 500-document study corpus; all 31 dev and 62 test queries retained.",
+  "dataset": "Cranfield-500-126-binary",
+  "eligible_queries": 93,
+  "initial_queries": 126,
+  "provenance": "See scripts/prepare_cranfield.py and data/README.md for source URLs, selection and hashes.",
+  "retriever": "Full BM25 over title plus body; original corpus statistics and positive scores only",
+  "sha256": {
+    "candidates.jsonl": "404faaacb470f9beb0f860a893cf3b2b48ee54e21f36bb5405492e3ba347f0e3",
+    "corpus.jsonl": "997aa3f6fdb1180cbb14652123d529c65844689c5c59baba2b1315aa576cd38e",
+    "qrels/dev.tsv": "c08b659e82344775490f653fedbbe9d703d79948455c2603a45df965f2ae8317",
+    "qrels/test.tsv": "d6807c582e81cdb3376c9dbb35c0661f5e1142564ca4f33039de37faf454309a",
+    "queries.jsonl": "c5bcd1ca91833bb37c9c8dbb5c67318e13480c3ea87c89150178898f09f90a7c"
+  },
+  "source_documents": 500,
+  "split_coverage": {
+    "dev": {
+      "ids_without_positive_candidate": [
+        "66",
+        "71",
+        "72",
+        "126"
+      ],
+      "mean_query_recall_at_20": 0.6159498207885304,
+      "micro_fraction_positives_in_candidates": 0.5948275862068966,
+      "positive_qrels": 116,
+      "positive_qrels_in_candidates": 69,
+      "qrels": 123,
+      "queries": 31,
+      "queries_with_positive_candidate": 27,
+      "queries_without_positive_candidate": 4,
+      "query_document_candidates": 620
+    },
+    "test": {
+      "ids_without_positive_candidate": [
+        "13",
+        "22",
+        "23",
+        "28",
+        "44",
+        "58",
+        "68",
+        "82",
+        "85",
+        "87",
+        "92",
+        "107",
+        "109",
+        "116"
+      ],
+      "mean_query_recall_at_20": 0.5012527347204766,
+      "micro_fraction_positives_in_candidates": 0.48120300751879697,
+      "positive_qrels": 266,
+      "positive_qrels_in_candidates": 128,
+      "qrels": 283,
+      "queries": 62,
+      "queries_with_positive_candidate": 48,
+      "queries_without_positive_candidate": 14,
+      "query_document_candidates": 1240
+    }
+  },
+  "total_query_document_candidates": 1860
+}

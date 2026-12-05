@@ -1,0 +1,23 @@
+head timed round 1 started
+head timed round 2 started
+head timed round 3 started
+head timed round 4 started
+head timed round 5 started
+head timed round 6 started
+head timed round 7 started
+head timed round 8 started
+head timed round 9 started
+head timed round 10 started
+head timed round 11 started
+head timed round 12 started
+e2e timed round 1 started
+e2e timed round 2 started
+e2e timed round 3 started
+e2e timed round 4 started
+e2e timed round 5 started
+e2e timed round 6 started
+supplementary_extra timed round 1 started
+{'condition': 'BM25', 'n_queries': 62, 'n_timed': 0, 'n_timed_e2e': 0, 'n_timed_head': 0, 'ndcg_at_10': 0.3714784086591246, 'recall_at_10': 0.42332774752129587, 'e2e_p50_ms': '', 'e2e_p95_ms': '', 'head_p50_ms': '', 'head_p95_ms': ''}
+{'condition': 'A', 'n_queries': 62, 'n_timed': 16, 'n_timed_e2e': 16, 'n_timed_head': 62, 'ndcg_at_10': 0.3855987338225492, 'recall_at_10': 0.43442198482521055, 'e2e_p50_ms': 913.077875, 'e2e_p95_ms': 915.83145, 'head_p50_ms': 1.458965625, 'head_p95_ms': 1.588106875}
+{'condition': 'B', 'n_queries': 62, 'n_timed': 16, 'n_timed_e2e': 16, 'n_timed_head': 62, 'ndcg_at_10': 0.3855987338225492, 'recall_at_10': 0.43442198482521055, 'e2e_p50_ms': 910.54485, 'e2e_p95_ms': 913.5260000000001, 'head_p50_ms': 0.03906875, 'head_p95_ms': 0.045936250000000005}
+{'condition': 'C', 'n_queries': 62, 'n_timed': 16, 'n_timed_e2e': 16, 'n_timed_head': 62, 'ndcg_at_10': 0.3915611924600522, 'recall_at_10': 0.44248650095424286, 'e2e_p50_ms': 912.09425, 'e2e_p95_ms': 913.6092375, 'head_p50_ms': 0.039271875, 'head_p95_ms': 0.04372375}

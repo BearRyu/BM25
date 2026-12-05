@@ -1,0 +1,6 @@
+# Recorded inference environment. Install the CUDA build of torch first (see README).
+torch==2.7.1
+transformers==5.20.2
+tokenizers==0.23.2
+safetensors==0.8.0
+numpy==1.26.4

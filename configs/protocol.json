@@ -1,0 +1,32 @@
+{
+  "protocol": "qwen-verbalizer-output-head-v1",
+  "model_id": "Qwen/Qwen2.5-1.5B-Instruct",
+  "revision": "989aa7980e4cf806f80c7fef2b1adb7bc71aa306",
+  "dtype": "float32",
+  "attention": "sdpa",
+  "allow_tf32": false,
+  "max_tokens": 256,
+  "candidates": 20,
+  "alphas": [
+    0,
+    0.25,
+    0.5,
+    0.75,
+    1
+  ],
+  "quality_metric": "macro nDCG@10, linear binary gains over all judged relevant documents",
+  "tie_break": "descending raw score then ascending frozen BM25 candidate rank",
+  "alpha_selection": "max dev nDCG@10 rounded 12 decimal places, then smallest alpha",
+  "e2e_sample": 16,
+  "e2e_sample_salt": "qwen-e2e-v1:",
+  "e2e_repeats": 6,
+  "head_repeats": 12,
+  "head_inner_calls": 8,
+  "timing_seed": 31009,
+  "bootstrap_seed": 20261205,
+  "bootstrap_samples": 5000,
+  "warmup_e2e_queries": 2,
+  "warmup_head_blocks": 2,
+  "supplemental_all_query_single_shot": true,
+  "supplemental_rule": "For the 16 primary timing queries use only repeat one; for the other 46 issue one independently counterbalanced pass per arm. Separate from repeated primary estimates."
+}

@@ -1,0 +1,14 @@
+* text=auto
+*.py text eol=lf
+*.md text eol=lf
+*.txt text eol=lf
+# Preserve the original bytes of hashed experiment artifacts, including Windows line endings.
+[attr]measured -text whitespace=trailing-space,space-before-tab,cr-at-eol
+*.json measured
+*.jsonl measured
+*.csv measured
+*.tsv measured
+*.log measured
+*.pdf binary
+*.png binary
+*.gz binary

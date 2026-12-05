@@ -1,0 +1,4 @@
+condition,n_queries,repeated_queries,single_shot_p50_ms,single_shot_p95_ms
+A,62,0,912.6049,1114.60989
+B,62,0,911.1469999999999,1143.6211349999999
+C,62,0,906.385,1223.52659

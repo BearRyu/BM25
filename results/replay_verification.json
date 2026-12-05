@@ -1,0 +1,35 @@
+{
+  "scope": "Independent standard-library replay of released GPU scores; no inference or latency timing.",
+  "command": "python scripts/replay_offline.py replay --output replayed",
+  "snapshot_sha256": "d4869957d820a4ae7481337da1a573478d843d8e313482b35e865f3573889825",
+  "selected_alpha": 1.0,
+  "heldout_rank_rows_exactly_matched": 4960,
+  "heldout_query_condition_pairs_compared": 248,
+  "heldout_quality_values_compared": 496,
+  "maximum_absolute_metric_difference": 2.220446049250313e-16,
+  "test_score_checks": {
+    "n_queries": 62,
+    "n_pairs": 1240,
+    "pairs_numerically_equal": 19,
+    "max_abs_A_minus_B": 3.2901763916015625e-05,
+    "mean_abs_A_minus_B": 6.311314721261302e-06,
+    "same_top1_queries": 62,
+    "same_full_order_queries": 62,
+    "AB_inverted_document_pairs": 0,
+    "max_abs_A_minus_f32_lowercase_full_logit_difference": 0.0,
+    "max_abs_U_minus_f32_uppercase_full_logit_difference": 2.5272369384765625e-05,
+    "max_abs_C_minus_linear_blend_of_logged_B_U": 0.0
+  },
+  "stdlib_isolated_smoke": {
+    "python_flags": [
+      "-I",
+      "-S"
+    ],
+    "input_files": [
+      "replay_offline.py",
+      "offline_inputs.json.gz"
+    ],
+    "test_query_id": "1",
+    "rank_rows_checked": 80
+  }
+}

@@ -1,0 +1,67 @@
+{
+  "protocol": "qwen-verbalizer-output-head-v1",
+  "stage": "dev_only",
+  "started_utc": "2026-12-05T14:45:47.024167+00:00",
+  "frozen_utc": "2026-12-05T14:46:18.519488+00:00",
+  "alpha": 1.0,
+  "selected": {
+    "condition": "C1",
+    "alpha": 1.0,
+    "ndcg_at_10": 0.4253819083638369,
+    "recall_at_10": 0.5437275985663083,
+    "n_queries": 31
+  },
+  "alpha_selection": "max dev nDCG@10 rounded 12 decimal places, then smallest alpha",
+  "token_ids": {
+    "yes": 9693,
+    "no": 2152,
+    "Yes": 9454,
+    "No": 2753
+  },
+  "source_sha256": {
+    "corpus.jsonl": "997aa3f6fdb1180cbb14652123d529c65844689c5c59baba2b1315aa576cd38e",
+    "queries.jsonl": "c5bcd1ca91833bb37c9c8dbb5c67318e13480c3ea87c89150178898f09f90a7c",
+    "candidates.jsonl": "404faaacb470f9beb0f860a893cf3b2b48ee54e21f36bb5405492e3ba347f0e3",
+    "qrels/dev.tsv": "c08b659e82344775490f653fedbbe9d703d79948455c2603a45df965f2ae8317"
+  },
+  "config_sha256": "2193f84c6952b44f023c8fab84b264f07f7005639023aefffbcb67de86455bbf",
+  "runtime_sha256": "b6c49d340ad0a2acf1454070a7d922c4442d27e8138870939911946950c25bb5",
+  "dev_query_ids": [
+    "11",
+    "117",
+    "125",
+    "126",
+    "15",
+    "18",
+    "19",
+    "21",
+    "24",
+    "25",
+    "27",
+    "29",
+    "32",
+    "33",
+    "34",
+    "38",
+    "42",
+    "45",
+    "46",
+    "57",
+    "60",
+    "66",
+    "69",
+    "71",
+    "72",
+    "74",
+    "75",
+    "8",
+    "9",
+    "94",
+    "95"
+  ],
+  "dev_output_sha256": {
+    "dev_scores.csv": "be39ccf1819a6717a1b34cc782fe4e0da058a16d95697e1bba6043bd507e5b31",
+    "dev_per_query.csv": "5d2f27d38336737afc1e3af941bc2c0267c8ce7170dd2a0b675a70015b61a18f",
+    "dev_grid.csv": "e683b1d202f75a8d014cc871a10f90338df4699b6aefa9bd02312832402ff4c0"
+  }
+}
