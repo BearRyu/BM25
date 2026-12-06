@@ -1,0 +1,21 @@
+{
+  "study": "supplemental-lowercase-label-heads-v1",
+  "purpose": "Post hoc engineering comparison on the same fixed held-out corpus and prompts, in a separate timing session.",
+  "stages": ["A", "D", "B"],
+  "A": "Full last-position projection, then select yes and no logits and subtract.",
+  "D": "Two prepacked lowercase rows in one torch.nn.functional.linear, then select the two output columns and subtract.",
+  "B": "One torch.mv with the precomputed difference of the same lowercase vocabulary rows.",
+  "head_repeats": 12,
+  "head_inner_calls": 8,
+  "e2e_repeats": 6,
+  "warmup_queries": 2,
+  "warmup_head_calls_per_warmup_query_per_arm": 16,
+  "timing_seed": 431009,
+  "bootstrap_seed": 20261206,
+  "bootstrap_samples": 5000,
+  "order": "Each query visits each of the six permutations of A/D/B once per six consecutive rounds. Query traversal is shuffled every round. Head uses timing_seed+1, e2e uses timing_seed.",
+  "head_scope": "Cached last valid position in GPU FP32 for 20 documents; synchronize before/after 8 consecutive operations and divide by 8. Excludes backbone and sort.",
+  "e2e_scope": "Prebuilt GPU-resident batch of 20 documents, independent complete backbone pass per occurrence, final-position head, stable score sort, host transfer and assembly of ranked document IDs. Excludes BM25 retrieval, tokenization and initial device transfer.",
+  "analysis": "Median over repeats per query. Across queries report P50/P95 and 5000 paired percentile-bootstrap intervals for differences of these marginal quantiles. Also report the median and sign counts of the paired per-query differences.",
+  "no_parameter_tuning": true
+}

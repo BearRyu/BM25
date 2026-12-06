@@ -2,11 +2,13 @@
 
 BM25가 질의마다 찾아 놓은 20개 문서를 Qwen2.5-1.5B-Instruct로 다시 정렬한다. 같은 프롬프트를 읽은 Qwen이 문서마다 마지막 은닉 벡터 하나를 만든 뒤, **관련성을 뜻하는 `yes`와 `no`의 점수 차이를 얼마나 적은 연산으로 구할 수 있는지** 시험했다. 세 조건은 같은 인코딩 결과를 계산하도록 설계했고, 변경한 부분은 언어모델의 마지막 출력층이다.
 
-[한국어 논문 PDF · A4 2쪽](paper/paper.pdf) · [실측 결과 CSV](results/summary.csv) · [조건별 차이와 95% 구간](results/contrasts.csv) · [원문 없는 독립 검산](results/audit.json)
+[한국어 논문 PDF · A4 2쪽](paper/latex/main.pdf) · [LaTeX 원고와 컴파일 안내](paper/latex/README.md) · [두 행 출력층 보완 실험](paper/controls/README.md) · [주 실험 결과 CSV](results/summary.csv) · [대응 95% 구간](results/contrasts.csv)
 
 [질의별 탐색적 데이터 분석(EDA)](eda/README.md) · [발표용 그림 PDF](eda/qwen_eda.pdf) · [질의별 비교 뷰어](eda/query_explorer.html)
 
-## 결과
+같은 RTX 3090에서 두 행만 계산하는 D를 추가해 A와 B를 다시 측정했다. 두 세션 모두에서 B는 원본의 문서 순위를 보존하고 출력층 시간을 단축했다. 전체 재정렬 시간의 B−A 차이는 첫 세션 −2.533 ms, 두 번째 세션 +0.317 ms(대응 95% 구간 −2.277~+1.845 ms)였다. 전체 시간 절감은 두 번째 세션에서 재현되지 않았다. [보완 세션 원자료](paper/controls/measured/summary.json)
+
+## 첫 세션 결과
 
 | 조건 | nDCG@10 ↑ | Recall@10 ↑ | 출력층 p50 (ms) ↓ | 후보 20개 전체 재순위 p50 (ms) ↓ |
 |---|---:|---:|---:|---:|
@@ -49,7 +51,6 @@ Qwen3-Reranker의 공식 예제는 마지막 위치의 `yes/no` 점수로 문서
 
 ```bash
 python scripts/replay_offline.py replay --output runs/offline
-python -m unittest discover -s tests -v
 ```
 
 **GPU에서 모델 추론까지 다시 실행하려면** CUDA를 지원하는 PyTorch 환경을 사용한다. 기록된 조합은 RTX 3090 24 GiB, PyTorch 2.7.1+cu118, Transformers 5.20.2다. 아래 설치 예는 CUDA 11.8용 PyTorch 빌드를 먼저 설치한다. 그 뒤 같은 가상환경에서 나머지 패키지를 설치한다.
@@ -81,4 +82,4 @@ python scripts/audit_results.py --results runs/my-run/results --output runs/my-r
 | `results/metadata.json`, `results/token_lengths.csv`, `logs/` | 환경, 입력·출력 SHA-256, 절단 문서 수와 단계별 실제 실행 기록 |
 | `results/audit.json`, `results/replay_verification.json` | 공개된 수치의 독립 검산과 원문 없는 순위 재현 검증 |
 
-시간–품질 그림은 `python -m pip install -r figures/requirements.txt` 후 `python scripts/plot_results.py`로 다시 그린다. 한국어 원고는 `paper/report.md`다. `python -m pip install -r paper/requirements.txt`와 `python paper/build_pdf.py`로 A4 PDF를 다시 생성할 수 있다. 그림과 조판에는 한국어 글리프를 지원하는 시스템 글꼴을 사용한다.
+시간–품질 그림은 `python -m pip install -r figures/requirements.txt` 후 `python scripts/plot_results.py`로 다시 그린다. 전체 자동 검사는 NumPy가 설치된 환경에서 `python -m unittest discover -s tests -v`로 실행한다. 최종 제출 원고는 [LaTeX 원본](paper/latex/main.tex)이며, [초판 원고](paper/report.md)와 [초판 PDF](paper/paper.pdf)에는 최초 세 조건의 실험이 담겨 있다.
