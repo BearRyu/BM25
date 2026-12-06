@@ -4,6 +4,8 @@ BM25가 질의마다 찾아 놓은 20개 문서를 Qwen2.5-1.5B-Instruct로 다�
 
 [한국어 논문 PDF · A4 2쪽](paper/paper.pdf) · [실측 결과 CSV](results/summary.csv) · [조건별 차이와 95% 구간](results/contrasts.csv) · [원문 없는 독립 검산](results/audit.json)
 
+[질의별 탐색적 데이터 분석(EDA)](eda/README.md) · [발표용 그림 PDF](eda/qwen_eda.pdf) · [질의별 비교 뷰어](eda/query_explorer.html)
+
 ## 결과
 
 | 조건 | nDCG@10 ↑ | Recall@10 ↑ | 출력층 p50 (ms) ↓ | 후보 20개 전체 재순위 p50 (ms) ↓ |
