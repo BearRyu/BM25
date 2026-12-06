@@ -12,7 +12,6 @@
     {\setCJKmainfont[AutoFakeBold=1.6]{UnBatang}\setCJKsansfont[AutoFakeBold=1.6]{UnDotum}}
     {\setCJKmainfont{Malgun Gothic}\setCJKsansfont{Malgun Gothic}}}
 \hypersetup{hidelinks,unicode=true,pdftitle={Qwen 문서 재정렬에서 어휘 출력 축소의 효과}}
-\urlstyle{same}
 \newcommand{\paperauthor}{}
 \newcommand{\sect}[2]{\par\addvspace{6.5pt}{\sffamily\bfseries\fontsize{13}{16}\selectfont #1\quad #2\par}\nobreak\vspace{2pt}}
 \newcommand{\lead}[1]{\textbf{#1}\enspace}
@@ -48,9 +47,9 @@ BM25가 찾은 문서 20개를 언어 모델로 다시 정렬하려면 질의와
 
 \sect{2}{Related Work}
 Qwen3-Reranker의 공개 예제는 마지막 위치의 \texttt{yes}와 \texttt{no} 로짓을 추출해 두 클래스 사이에서
-정규화한다~\cite{qwen3}. vLLM은 두 출력 행의 차를 단일 분류 가중치로 변환하는 구현을 이미 제공한다~\cite{vllm}.
-Nogueira 등~\cite{monot5}은 T5 문서 재정렬에서 \texttt{true/false}와 \texttt{yes/no} 등 표적 단어를 직접 비교했다.
-여기서는 이들 방법을 토대로 범용 Qwen2.5~\cite{qwen25}에서 대수적으로 동등한 구현의 실제 비용과
+정규화한다. vLLM은 두 출력 행의 차를 단일 분류 가중치로 변환하는 구현을 이미 제공한다.
+Nogueira 등은 T5 문서 재정렬에서 \texttt{true/false}와 \texttt{yes/no} 등 표적 단어를 직접 비교했다.
+여기서는 이들 방법을 토대로 범용 Qwen2.5에서 대수적으로 동등한 구현의 실제 비용과
 응답 표기 변경에 따른 질의별 순위 변화를 같은 후보 집합에서 검증한다.
 
 \sect{3}{Methodology}
@@ -70,7 +69,7 @@ C는 개발 질의의 평균 nDCG@10으로 \(\alpha\in\{0,0.25,0.5,0.75,1\}\)를
 
 \sect{4}{Experiments}
 \lead{자료와 평가.}
-Cranfield~\cite{cran}의 문서 ID 1--500과 파일 순서상 첫 126개 질의를 사용했다. 이 500개 문서에 양성 판정이 있는
+Cranfield의 문서 ID 1--500과 파일 순서상 첫 126개 질의를 사용했다. 이 500개 문서에 양성 판정이 있는
 93개 질의를 고정 해시로 개발 31개, 시험 62개로 나눴다. BM25(\(k_1=1.2,\ b=0.75\))의 상위 20개를
 모든 조건에 동일하게 제공했다. 양의 판정을 1, 그 밖의 판정과 미판정의 평가 이득을 0으로 두었다.
 이진 nDCG@10의 이상적 순위와 Recall@10 분모는 후보 밖을 포함한 500개 문서의 알려진 양성을 기준으로 했다.
@@ -129,16 +128,4 @@ A와 B의 1,240개 점수 차이는 절댓값 최대 \(3.29\times10^{-5}\)였고
 없었다. 고정 후보에서 알려진 관련 문서를 모두 먼저 놓아도 평균 nDCG@10은 0.57546이다. 후속 검증에서는
 질의·후보를 고정한 채 입력 길이와 프롬프트 표기를 바꾸어 품질 민감도를 분리할 수 있다.
 
-\vspace{3pt}
-{\fontsize{8.4}{11}\selectfont
-\renewcommand{\section}[2]{\par{\sffamily\bfseries\fontsize{10}{12}\selectfont #2}\par}
-\begin{thebibliography}{9}
-\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}
-\bibitem{qwen3} Y. Zhang et al. \href{https://arxiv.org/abs/2506.05176}{Qwen3 Embedding: Advancing Text Embedding and Reranking Through Foundation Models}. 2025. \href{https://huggingface.co/Qwen/Qwen3-Reranker-0.6B}{공식 채점 예제}.
-\bibitem{vllm} vLLM Project. \href{https://docs.vllm.ai/en/v0.14.0/examples/pooling/score/}{Score, two-way softmax conversion example}. v0.14.0.
-\bibitem{monot5} R. Nogueira, Z. Jiang, R. Pradeep, J. Lin. \href{https://aclanthology.org/2020.findings-emnlp.63/}{Document Ranking with a Pretrained Sequence-to-Sequence Model}. Findings of EMNLP, 2020.
-\bibitem{qwen25} Qwen Team. \href{https://arxiv.org/abs/2412.15115}{Qwen2.5 Technical Report}. 2024. \href{https://huggingface.co/Qwen/Qwen2.5-1.5B-Instruct}{1.5B-Instruct 모델 카드}.
-\bibitem{cran} University of Glasgow, Information Retrieval Group. \href{https://ir.dcs.gla.ac.uk/resources/test_collections/cran/}{Cranfield collection}.
-\end{thebibliography}
-\textbf{재현 자료}\quad \url{https://github.com/BearRyu/BM25}\enspace (코드, 설정, 질의별 점수 및 시간 원자료).\par}
 \end{document}
