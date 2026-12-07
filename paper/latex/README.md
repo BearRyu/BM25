@@ -2,6 +2,8 @@
 
 [편집 가능한 원본](main.tex)
 
-Overleaf에 원본을 업로드하고 **Main document**를 `main.tex`, **Compiler**를 **XeLaTeX**로 설정한다. 본문·수식·표는 한 파일에 들어 있다. 저자명과 소속을 표시하려면 원본 상단의 `\newcommand{\paperauthor}{}`에서 마지막 중괄호 안에 입력한다.
+Overleaf에서 **New Project → Upload Project**를 선택해 ZIP을 올린 뒤 **Recompile**을 누른다. 문서 파일은 `main.tex`이며, 기본 **pdfLaTeX**에서는 ko.TeX로 한글을 조판한다.
 
-TeX Live에서 `paper/latex` 폴더로 이동한 뒤 `latexmk -xelatex main.tex`를 실행한다. Tectonic으로는 `tectonic main.tex`를 사용할 수 있다. 첫 실행 시 표준 TeX 번들을 내려받을 수 있다. 한글 글꼴은 환경에 따라 Noto Serif CJK KR, UnBatang, 맑은 고딕 순서로 선택한다.
+기존 XeLaTeX 전용 원고에서 `Fatal Package fontspec Error`가 나오면 왼쪽 아래 **⚙ Settings → Compiler → Compiler**에서 **XeLaTeX**를 고르고 **Recompile**을 누른다. 새 원고도 XeLaTeX를 지원한다. 이 경우 Overleaf에서 기본 본문은 Noto Serif CJK KR, 제목은 Noto Sans CJK KR로 조판한다.
+
+저자명과 소속은 원본 상단 `\newcommand{\paperauthor}{}`의 마지막 중괄호에 입력한다. 로컬 TeX Live에서는 한글 언어 패키지를 설치하고 `latexmk -pdf main.tex` 또는 `latexmk -xelatex main.tex`를 실행한다.

@@ -1,16 +1,21 @@
-% !TeX program = xelatex
-% UTF-8. Set \paperauthor below if the course requires an author line.
+% UTF-8. Compile with pdfLaTeX or XeLaTeX. Set \paperauthor for an author line.
 \documentclass[10pt,a4paper]{article}
 \usepackage[left=21mm,right=21mm,top=18mm,bottom=18mm,footskip=9mm]{geometry}
-\usepackage{fontspec,xeCJK,amsmath,amsfonts,booktabs,hyperref}
-\xeCJKsetup{CJKspace=true,CJKecglue={}}
-\IfFontExistsTF{Latin Modern Roman}{\setmainfont{Latin Modern Roman}}{\setmainfont{Times New Roman}}
-\IfFontExistsTF{Latin Modern Sans}{\setsansfont{Latin Modern Sans}}{\setsansfont{Arial}}
-\IfFontExistsTF{Noto Serif CJK KR}
-  {\setCJKmainfont{Noto Serif CJK KR}\setCJKsansfont{Noto Sans CJK KR}}
-  {\IfFontExistsTF{UnBatang}
-    {\setCJKmainfont[AutoFakeBold=1.6]{UnBatang}\setCJKsansfont[AutoFakeBold=1.6]{UnDotum}}
-    {\setCJKmainfont{Malgun Gothic}\setCJKsansfont{Malgun Gothic}}}
+\usepackage{iftex}
+\ifXeTeX
+  \usepackage{fontspec,xeCJK}
+  \xeCJKsetup{CJKspace=true,CJKecglue={}}
+  \IfFontExistsTF{Latin Modern Roman}{\setmainfont{Latin Modern Roman}}{\setmainfont{Times New Roman}}
+  \IfFontExistsTF{Latin Modern Sans}{\setsansfont{Latin Modern Sans}}{\setsansfont{Arial}}
+  \IfFontExistsTF{Noto Serif CJK KR}
+    {\setCJKmainfont{Noto Serif CJK KR}\setCJKsansfont{Noto Sans CJK KR}}
+    {\IfFontExistsTF{UnBatang}
+      {\setCJKmainfont[AutoFakeBold=1.6]{UnBatang}\setCJKsansfont[AutoFakeBold=1.6]{UnDotum}}
+      {\setCJKmainfont{Malgun Gothic}\setCJKsansfont{Malgun Gothic}}}
+\else
+  \usepackage{kotex}
+\fi
+\usepackage{amsmath,amsfonts,booktabs,hyperref}
 \hypersetup{hidelinks,unicode=true,pdftitle={Qwen 문서 재정렬에서 어휘 출력 축소의 효과}}
 \newcommand{\paperauthor}{}
 \newcommand{\sect}[2]{\par\addvspace{6.5pt}{\sffamily\bfseries\fontsize{13}{16}\selectfont #1\quad #2\par}\nobreak\vspace{2pt}}
