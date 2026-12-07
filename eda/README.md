@@ -36,7 +36,7 @@ B와 A의 상위 20개 문서 순서는 62개 질의 모두에서 일치했다. 
 
 | 전체 재정렬 시간 요약 | B−A | C−A |
 |---|---:|---:|
-| 각 조건의 p50을 구한 뒤 뺀 값 · 논문 주 지표 | −2.533 ms | −0.984 ms |
+| 각 조건의 p50을 구한 뒤 뺀 값 · 주 실험 지표 | −2.533 ms | −0.984 ms |
 | 같은 질의의 시간 차이를 먼저 구한 뒤 취한 중앙값 | −3.360 ms | −2.166 ms |
 | 질의별 시간 차이의 25~75백분위 | −5.221~−0.395 ms | −3.504~−0.704 ms |
 
@@ -55,4 +55,4 @@ python -m pip install -r figures/requirements.txt
 python eda/plot_eda.py
 ```
 
-[순위](../results/rankings.tsv), [관련성 판정](../data/reference_qrels/test.tsv), [원시 시간](../results/timings.csv)에서 질의 단위 표를 복원하고 [공식 질의별 지표](../results/per_query.csv)와 대조한다. CSV의 `delta_C_B`는 nDCG@10의 C−B, `delta_e2e_B_A_ms`와 `delta_e2e_C_A_ms`는 같은 질의에서 구한 전체 시간 차이(ms)다. 주 시간 미측정 질의 46개의 전체 시간 칸은 비어 있다. `full_order_changed`와 `top10_*_changed`에서 1은 변화, 0은 일치를 뜻한다. 신뢰구간은 논문의 [대응 질의 부트스트랩 결과](../results/contrasts.csv)를 사용했다.
+[순위](../results/rankings.tsv), [관련성 판정](../data/reference_qrels/test.tsv), [원시 시간](../results/timings.csv)에서 질의 단위 표를 복원하고 [공식 질의별 지표](../results/per_query.csv)와 대조한다. CSV의 `delta_C_B`는 nDCG@10의 C−B, `delta_e2e_B_A_ms`와 `delta_e2e_C_A_ms`는 같은 질의에서 구한 전체 시간 차이(ms)다. 주 시간 미측정 질의 46개의 전체 시간 칸은 비어 있다. `full_order_changed`와 `top10_*_changed`에서 1은 변화, 0은 일치를 뜻한다. 신뢰구간은 [대응 질의 부트스트랩 결과](../results/contrasts.csv)를 사용했다.

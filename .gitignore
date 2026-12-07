@@ -11,3 +11,17 @@ runs/
 *.safetensors
 *.pt
 *.bin
+
+# Local manuscripts and submission bundles
+/[Pp]aper/
+/[Mm]anuscript/
+/[Oo]verleaf/
+*.tex
+*.bib
+*[Pp]aper*.pdf
+*[Mm]anuscript*.pdf
+*[Oo]verleaf*.zip
+*_[Gg]ithub.zip
+/main.pdf
+/[Rr][Ee][Pp][Oo][Rr][Tt].pdf
+/[Rr]eport.md

@@ -2,11 +2,11 @@
 
 BM25가 질의마다 찾아 놓은 20개 문서를 Qwen2.5-1.5B-Instruct로 다시 정렬한다. 같은 프롬프트를 읽은 Qwen이 문서마다 마지막 은닉 벡터 하나를 만든 뒤, **관련성을 뜻하는 `yes`와 `no`의 점수 차이를 얼마나 적은 연산으로 구할 수 있는지** 시험했다. 세 조건은 같은 인코딩 결과를 계산하도록 설계했고, 변경한 부분은 언어모델의 마지막 출력층이다.
 
-[한국어 논문 PDF · A4 2쪽](paper/latex/main.pdf) · [LaTeX 원고와 컴파일 안내](paper/latex/README.md) · [두 행 출력층 보완 실험](paper/controls/README.md) · [주 실험 결과 CSV](results/summary.csv) · [대응 95% 구간](results/contrasts.csv)
+[주 실험 결과 CSV](results/summary.csv) · [대응 95% 구간](results/contrasts.csv)
 
 [질의별 탐색적 데이터 분석(EDA)](eda/README.md) · [발표용 그림 PDF](eda/qwen_eda.pdf) · [질의별 비교 뷰어](eda/query_explorer.html)
 
-같은 RTX 3090에서 두 행만 계산하는 D를 추가해 A와 B를 다시 측정했다. 두 세션 모두에서 B는 원본의 문서 순위를 보존하고 출력층 시간을 단축했다. 전체 재정렬 시간의 B−A 차이는 첫 세션 −2.533 ms, 두 번째 세션 +0.317 ms(대응 95% 구간 −2.277~+1.845 ms)였다. 전체 시간 절감은 두 번째 세션에서 재현되지 않았다. [보완 세션 원자료](paper/controls/measured/summary.json)
+같은 RTX 3090에서 두 행만 계산하는 D를 추가해 A와 B를 다시 측정했다. 두 세션 모두에서 B는 원본의 문서 순위를 보존하고 출력층 시간을 단축했다. 전체 재정렬 시간의 B−A 차이는 첫 세션 −2.533 ms, 두 번째 세션 +0.317 ms(대응 95% 구간 −2.277~+1.845 ms)였다. 전체 시간 절감은 두 번째 세션에서 재현되지 않았다.
 
 ## 첫 세션 결과
 
@@ -82,4 +82,4 @@ python scripts/audit_results.py --results runs/my-run/results --output runs/my-r
 | `results/metadata.json`, `results/token_lengths.csv`, `logs/` | 환경, 입력·출력 SHA-256, 절단 문서 수와 단계별 실제 실행 기록 |
 | `results/audit.json`, `results/replay_verification.json` | 공개된 수치의 독립 검산과 원문 없는 순위 재현 검증 |
 
-시간–품질 그림은 `python -m pip install -r figures/requirements.txt` 후 `python scripts/plot_results.py`로 다시 그린다. 전체 자동 검사는 NumPy가 설치된 환경에서 `python -m unittest discover -s tests -v`로 실행한다. 최종 제출 원고는 [LaTeX 원본](paper/latex/main.tex)이며, [초판 원고](paper/report.md)와 [초판 PDF](paper/paper.pdf)에는 최초 세 조건의 실험이 담겨 있다.
+시간–품질 그림은 `python -m pip install -r figures/requirements.txt` 후 `python scripts/plot_results.py`로 다시 그린다. 전체 자동 검사는 NumPy가 설치된 환경에서 `python -m unittest discover -s tests -v`로 실행한다.
