@@ -4,7 +4,7 @@ BM25가 질의마다 찾아 놓은 20개 문서를 Qwen2.5-1.5B-Instruct로 다�
 
 [주 실험 결과 CSV](results/summary.csv) · [대응 95% 구간](results/contrasts.csv)
 
-[질의별 탐색적 데이터 분석(EDA)](eda/README.md) · [발표용 그림 PDF](eda/qwen_eda.pdf) · [질의별 비교 뷰어](eda/query_explorer.html)
+[질의별 탐색적 데이터 분석(EDA)](eda/README.md) · [확장 점수·순위 진단](eda/extended/README.md) · [확장 분석 실행 코드](eda/score_diagnostics.py) · [발표용 그림 PDF](eda/qwen_eda.pdf) · [질의별 비교 뷰어](eda/query_explorer.html)
 
 같은 RTX 3090에서 두 행만 계산하는 D를 추가해 A와 B를 다시 측정했다. 두 세션 모두에서 B는 원본의 문서 순위를 보존하고 출력층 시간을 단축했다. 전체 재정렬 시간의 B−A 차이는 첫 세션 −2.533 ms, 두 번째 세션 +0.317 ms(대응 95% 구간 −2.277~+1.845 ms)였다. 전체 시간 절감은 두 번째 세션에서 재현되지 않았다.
 
