@@ -20,9 +20,9 @@ ROOT = Path(__file__).resolve().parents[1]
 METHODS = ("A", "B", "C")
 
 
-def read_csv(path):
+def read_csv(path, delimiter=","):
     with path.open(encoding="utf-8-sig", newline="") as f:
-        return list(csv.DictReader(f))
+        return list(csv.DictReader(f, delimiter=delimiter))
 
 
 def quantile(values, p):
@@ -84,7 +84,7 @@ def kendall_tau(left, right):
 
 def load_inputs():
     qrels = defaultdict(dict)
-    for row in read_csv(ROOT / "data/reference_qrels/test.tsv"):
+    for row in read_csv(ROOT / "data/reference_qrels/test.tsv", delimiter="\\t"):
         qrels[row["query-id"]][row["corpus-id"]] = int(row["score"])
 
     scores = defaultdict(dict)
