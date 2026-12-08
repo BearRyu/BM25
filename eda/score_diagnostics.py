@@ -84,7 +84,7 @@ def kendall_tau(left, right):
 
 def load_inputs():
     qrels = defaultdict(dict)
-    for row in read_csv(ROOT / "data/reference_qrels/test.tsv", delimiter="\\t"):
+    for row in read_csv(ROOT / "data/reference_qrels/test.tsv", delimiter="\t"):
         qrels[row["query-id"]][row["corpus-id"]] = int(row["score"])
 
     scores = defaultdict(dict)
